@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **created** | **datetime** | Creation date. It is set automatically. | [optional] [readonly] 
 **version** | **int** | Row version, for optimistic concurrency. It is set automatically. | [optional] [readonly] 
 **user_id** | **int** | User id. It is set automatically based on the authenticated user. | [optional] [readonly] 
-**vat** | **str** | Vat number. Must include the country code. | 
-**fiscal_code** | **str** | Fiscal code. In most cases it&#39;s the same as the vat number. | 
+**vat** | **str** | Vat number. Must include the country code. Required when fiscal_code is missing; omit it for entities that only have a fiscal code, such as non-profit organizations. | [optional] 
+**fiscal_code** | **str** | Fiscal code. In most cases it&#39;s the same as the vat number. When missing, it is derived from the vat number. | [optional] 
 **name** | **str** | Name | 
 
 ## Example
