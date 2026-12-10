@@ -29,6 +29,10 @@ Add a new invoice by uploading a file. Supported formats are XML (FatturaPA) and
 
 You can also upload invoices via the [Dashboard](https://dashboard.invoicetronic.com).
 
+### File name and transmission data
+
+When you don't provide a file name (`POST /send/xml`, `POST /send/json`, or `POST /send` without `file_name`), the file name is assigned by the system and `IdTrasmittente` and `ProgressivoInvio` are filled in when empty, never overwritten. When you provide one (`POST /send/file`, or `POST /send` with `file_name`), the file is transmitted as is and those fields are up to you; the name must follow the SDI convention, must not start with the reserved prefix `IT01180680397`, and must be unique for SDI: names already used on the platform are rejected with `409 Conflict`, while SDI itself rejects (code `00002`) a name it has already received through any channel. See [File name and transmission data](https://invoicetronic.com/en/docs/trasmissione/).
+
 ### Idempotency
 
 To protect against duplicate submissions caused by network retries, you can send an optional `Idempotency-Key` header with any unique, client-generated value (up to 255 characters).
@@ -513,6 +517,10 @@ Add a new invoice using a FatturaPA JSON representation. Property names mirror t
 
 You can also upload invoices via the [Dashboard](https://dashboard.invoicetronic.com).
 
+### File name and transmission data
+
+When you don't provide a file name (`POST /send/xml`, `POST /send/json`, or `POST /send` without `file_name`), the file name is assigned by the system and `IdTrasmittente` and `ProgressivoInvio` are filled in when empty, never overwritten. When you provide one (`POST /send/file`, or `POST /send` with `file_name`), the file is transmitted as is and those fields are up to you; the name must follow the SDI convention, must not start with the reserved prefix `IT01180680397`, and must be unique for SDI: names already used on the platform are rejected with `409 Conflict`, while SDI itself rejects (code `00002`) a name it has already received through any channel. See [File name and transmission data](https://invoicetronic.com/en/docs/trasmissione/).
+
 ### Idempotency
 
 To protect against duplicate submissions caused by network retries, you can send an optional `Idempotency-Key` header with any unique, client-generated value (up to 255 characters).
@@ -625,6 +633,10 @@ Add a new invoice using a structured Send object. The invoice will be signed (if
 **Send** invoices are outbound sales invoices transmitted to customers through Italy's SDI (Sistema di Interscambio). Preserved for two years in the live environment and 15 days in the [Sandbox](https://invoicetronic.com/en/docs/sandbox/).
 
 You can also upload invoices via the [Dashboard](https://dashboard.invoicetronic.com).
+
+### File name and transmission data
+
+When you don't provide a file name (`POST /send/xml`, `POST /send/json`, or `POST /send` without `file_name`), the file name is assigned by the system and `IdTrasmittente` and `ProgressivoInvio` are filled in when empty, never overwritten. When you provide one (`POST /send/file`, or `POST /send` with `file_name`), the file is transmitted as is and those fields are up to you; the name must follow the SDI convention, must not start with the reserved prefix `IT01180680397`, and must be unique for SDI: names already used on the platform are rejected with `409 Conflict`, while SDI itself rejects (code `00002`) a name it has already received through any channel. See [File name and transmission data](https://invoicetronic.com/en/docs/trasmissione/).
 
 ### Idempotency
 
@@ -1148,6 +1160,10 @@ Add a new invoice using a raw XML document in FatturaPA format. The invoice will
 **Send** invoices are outbound sales invoices transmitted to customers through Italy's SDI (Sistema di Interscambio). Preserved for two years in the live environment and 15 days in the [Sandbox](https://invoicetronic.com/en/docs/sandbox/).
 
 You can also upload invoices via the [Dashboard](https://dashboard.invoicetronic.com).
+
+### File name and transmission data
+
+When you don't provide a file name (`POST /send/xml`, `POST /send/json`, or `POST /send` without `file_name`), the file name is assigned by the system and `IdTrasmittente` and `ProgressivoInvio` are filled in when empty, never overwritten. When you provide one (`POST /send/file`, or `POST /send` with `file_name`), the file is transmitted as is and those fields are up to you; the name must follow the SDI convention, must not start with the reserved prefix `IT01180680397`, and must be unique for SDI: names already used on the platform are rejected with `409 Conflict`, while SDI itself rejects (code `00002`) a name it has already received through any channel. See [File name and transmission data](https://invoicetronic.com/en/docs/trasmissione/).
 
 ### Idempotency
 
